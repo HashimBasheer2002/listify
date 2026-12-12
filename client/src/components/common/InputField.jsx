@@ -28,7 +28,7 @@ export default function InputField({
         className={`flex items-center gap-2 border-b transition-colors ${
           error
             ? "border-danger"
-            : "border-[#bdbdbd] focus-within:border-primary"
+            : "border-[#bdbdbd] focus-within:border-primary dark:border-line dark:focus-within:border-primary"
         }`}
       >
         {Icon && (
@@ -40,7 +40,7 @@ export default function InputField({
           type={isPassword && showPassword ? "text" : type}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${inputId}-error` : undefined}
-          className="min-w-0 flex-1 bg-transparent px-1 py-2.5 text-sm text-heading outline-none placeholder:text-[#777777]"
+          className="min-w-0 flex-1 bg-transparent px-1 py-2.5 text-sm text-heading outline-none placeholder:text-[#777777] dark:placeholder:text-muted"
           {...props}
         />
 

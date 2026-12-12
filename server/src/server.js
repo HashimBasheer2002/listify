@@ -1,9 +1,10 @@
-
 import "dotenv/config";
 import app from "./app.js";
 import connectDB from "./config/db.js";
 import User from "./models/user.model.js";
 import Task from "./models/task.model.js";
+import RecurringTask from "./models/recurring-task.model.js";
+import Notification from "./models/notification.model.js";
 
 const PORT = process.env.PORT || 5000;
 
@@ -23,6 +24,8 @@ const startServer = async () => {
     await Promise.all([
       User.init(),
       Task.init(),
+      RecurringTask.init(),
+      Notification.init(),
     ]);
 
     app.listen(PORT, () => {

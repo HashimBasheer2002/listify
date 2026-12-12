@@ -25,4 +25,39 @@ export const taskService = {
     const response = await api.delete(`/tasks/${id}`);
     return response.data;
   },
+
+  updateRecurrence: async (id, data) => {
+    const response = await api.patch(
+      `/tasks/${id}/recurrence`,
+      data
+    );
+
+    return response.data;
+  },
+
+  convertToRecurring: async (id, data) => {
+    const response = await api.post(
+      `/tasks/${id}/recurrence`,
+      data
+    );
+
+    return response.data;
+  },
+
+  stopRepeat: async (id) => {
+    const response = await api.patch(
+      `/tasks/${id}/stop-repeat`
+    );
+
+    return response.data;
+  },
+
+  restartRepeat: async (id, data = {}) => {
+    const response = await api.patch(
+      `/tasks/${id}/restart-repeat`,
+      data
+    );
+
+    return response.data;
+  },
 };

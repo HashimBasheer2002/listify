@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const taskSchema = new mongoose.Schema(
@@ -34,6 +33,23 @@ const taskSchema = new mongoose.Schema(
       match: /^#[0-9A-Fa-f]{6}$/,
       default: "#DBEAFE",
     },
+
+    dueDate: {
+      type: Date,
+      default: null,
+    },
+
+    recurringTask: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "RecurringTask",
+      default: null,
+    },
+
+    occurrenceDate: {
+      type: String,
+      default: null,
+      match: /^\d{4}-\d{2}-\d{2}$/,
+    },
   },
   {
     timestamps: true,
@@ -41,7 +57,31 @@ const taskSchema = new mongoose.Schema(
 );
 
 taskSchema.index({ user: 1, createdAt: -1 });
-taskSchema.index({ user: 1, status: 1, createdAt: -1 });
+
+taskSchema.index({
+  user: 1,
+  status: 1,
+  createdAt: -1,
+});
+
+taskSchema.index({
+  user: 1,
+  dueDate: 1,
+});
+
+taskSchema.index(
+  {
+    recurringTask: 1,
+    occurrenceDate: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: {
+      recurringTask: { $type: "objectId" },
+      occurrenceDate: { $type: "string" },
+    },
+  }
+);
 
 const Task = mongoose.model("Task", taskSchema);
 

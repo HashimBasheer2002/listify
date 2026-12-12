@@ -20,7 +20,7 @@ export default function AuthBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-white"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-canvas"
     >
       <svg
         viewBox="0 0 1440 900"
@@ -29,9 +29,8 @@ export default function AuthBackground() {
       >
         <g
           fill="none"
-          stroke="#76B4F5"
           strokeWidth="2.8"
-          strokeOpacity="0.34"
+          className="stroke-[#76B4F5] opacity-[0.34] dark:stroke-[#2563eb] dark:opacity-25"
         >
           {waves.map((wave) => (
             <path key={wave.id} d={wave.path} />

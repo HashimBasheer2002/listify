@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { SmilePlus } from "lucide-react";
@@ -21,7 +20,9 @@ export default function NewTask() {
       .getTasks()
       .then((response) => {
         if (active) {
-          setTaskCount(response.count ?? response.data.length);
+          setTaskCount(
+            response.count ?? response.data.length
+          );
         }
       })
       .catch(() => {});
@@ -47,15 +48,16 @@ export default function NewTask() {
 
   return (
     <DashboardLayout taskCount={taskCount}>
-      <div className="mb-8 flex items-center gap-4">
-        <h1 className="text-2xl font-bold tracking-tight">
+      <div className="mb-6 flex items-center gap-3 sm:mb-8 sm:gap-4">
+        <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
           New Task
         </h1>
 
-        <SmilePlus size={25} />
+        <SmilePlus size={25} className="shrink-0" />
       </div>
 
       <TaskForm
+        mode="create"
         onSubmit={handleCreate}
         submitting={submitting}
       />

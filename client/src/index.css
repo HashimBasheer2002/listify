@@ -4,6 +4,8 @@
 @import "@fontsource/poppins/700.css";
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Poppins", sans-serif;
 
@@ -16,6 +18,14 @@
   --color-line: #dedede;
   --color-danger: #dc2626;
   --color-success: #16a34a;
+
+  --color-elevated: #ffffff;
+  --color-hover: #f1f5f9;
+  --color-icon: #4b5563;
+  --color-input: #ffffff;
+  --color-avatar: #e4edf9;
+  --color-avatar-text: #31557c;
+  --color-danger-surface: #fef2f2;
 }
 
 :root {
@@ -26,12 +36,37 @@
   -moz-osx-font-smoothing: grayscale;
   color: var(--color-heading);
   background: var(--color-canvas);
+  color-scheme: light;
+}
+
+:root.dark {
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-heading: #f1f5f9;
+  --color-muted: #94a3b8;
+  --color-canvas: #111318;
+  --color-surface: #1a1e26;
+  --color-line: #303641;
+  --color-danger: #f87171;
+  --color-success: #4ade80;
+
+  --color-elevated: #20252e;
+  --color-hover: #292f3a;
+  --color-icon: #cbd5e1;
+  --color-input: #1a1e26;
+  --color-avatar: #263b55;
+  --color-avatar-text: #93c5fd;
+  --color-danger-surface: #3b2026;
+
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--color-canvas);
+  color: var(--color-heading);
 }
 
 #root {
@@ -52,4 +87,9 @@ button:not(:disabled) {
 ::selection {
   background: #dbeafe;
   color: #171717;
+}
+
+.dark ::selection {
+  background: #1e40af;
+  color: #ffffff;
 }

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { X } from "lucide-react";
 
@@ -12,7 +11,7 @@ export default function DashboardLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-dvh bg-white">
+    <div className="flex min-h-dvh bg-canvas text-heading transition-colors duration-200">
       <div className="sticky top-0 hidden h-dvh w-[25%] min-w-[240px] max-w-[320px] shrink-0 lg:block">
         <Sidebar taskCount={taskCount} />
       </div>
@@ -23,15 +22,15 @@ export default function DashboardLayout({
             type="button"
             aria-label="Close sidebar"
             onClick={() => setSidebarOpen(false)}
-            className="absolute inset-0 bg-black/25"
+            className="absolute inset-0 bg-black/25 dark:bg-black/60"
           />
 
-          <div className="relative h-full w-[280px] max-w-[85vw] overflow-y-auto bg-white shadow-xl">
+          <div className="relative h-full w-[280px] max-w-[85vw] overflow-y-auto bg-canvas shadow-xl">
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
               aria-label="Close sidebar"
-              className="absolute right-3 top-6 z-10 rounded p-1 text-muted hover:bg-slate-100"
+              className="absolute right-3 top-6 z-10 rounded p-1 text-muted hover:bg-hover"
             >
               <X size={18} />
             </button>

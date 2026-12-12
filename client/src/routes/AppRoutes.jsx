@@ -1,4 +1,9 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+} from "react-router-dom";
 
 import Login from "../pages/Login";
 import Register from "../pages/Register";
@@ -9,7 +14,19 @@ import NotFound from "../pages/NotFound";
 
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
+
 import { useAuth } from "../hooks/useAuth";
+import { NotificationProvider } from "../context/NotificationContext";
+
+function NotificationLayout() {
+  const { user } = useAuth();
+
+  return (
+    <NotificationProvider key={user?._id || user?.id}>
+      <Outlet />
+    </NotificationProvider>
+  );
+}
 
 export default function AppRoutes() {
   const { loading, sessionError } = useAuth();
@@ -50,9 +67,22 @@ export default function AppRoutes() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/tasks/new" element={<NewTask />} />
-        <Route path="/tasks/:id/edit" element={<EditTask />} />
+        <Route element={<NotificationLayout />}>
+          <Route
+            path="/dashboard"
+            element={<Dashboard />}
+          />
+
+          <Route
+            path="/tasks/new"
+            element={<NewTask />}
+          />
+
+          <Route
+            path="/tasks/:id/edit"
+            element={<EditTask />}
+          />
+        </Route>
       </Route>
 
       <Route path="*" element={<NotFound />} />

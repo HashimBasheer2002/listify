@@ -1,6 +1,9 @@
-
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
 import { LoaderCircle, Pencil } from "lucide-react";
 import { toast } from "react-toastify";
 
@@ -51,7 +54,9 @@ export default function EditTask() {
       .getTasks()
       .then((response) => {
         if (active) {
-          setTaskCount(response.count ?? response.data.length);
+          setTaskCount(
+            response.count ?? response.data.length
+          );
         }
       })
       .catch(() => {});
@@ -61,13 +66,64 @@ export default function EditTask() {
     };
   }, [id]);
 
-  const handleUpdate = async (values) => {
+  const handleUpdate = async (
+    values,
+    scope = "single"
+  ) => {
     setSubmitting(true);
 
     try {
-      await taskService.updateTask(id, values);
+      let response;
+      let successMessage;
 
-      toast.success("Task updated successfully");
+      switch (scope) {
+        case "single":
+          response = await taskService.updateTask(
+            id,
+            values
+          );
+
+          successMessage =
+            "Task updated successfully";
+          break;
+
+        case "series":
+          response = await taskService.updateRecurrence(
+            id,
+            values
+          );
+
+          successMessage =
+            "Recurring schedule updated successfully";
+          break;
+
+        case "convert":
+          response = await taskService.convertToRecurring(
+            id,
+            values
+          );
+
+          successMessage =
+            "Task converted to recurring successfully";
+          break;
+
+        case "restart":
+          response = await taskService.restartRepeat(
+            id,
+            values
+          );
+
+          successMessage =
+            "Task repetition restarted successfully";
+          break;
+
+        default:
+          throw new Error("Invalid editing operation");
+      }
+
+      toast.success(
+        response.message || successMessage
+      );
 
       navigate("/dashboard", { replace: true });
     } finally {
@@ -77,12 +133,12 @@ export default function EditTask() {
 
   return (
     <DashboardLayout taskCount={taskCount}>
-      <div className="mb-8 flex items-center gap-4">
-        <h1 className="text-2xl font-bold tracking-tight">
+      <div className="mb-6 flex items-center gap-3 sm:mb-8 sm:gap-4">
+        <h1 className="text-xl font-bold tracking-tight sm:text-2xl">
           Edit Task
         </h1>
 
-        <Pencil size={22} />
+        <Pencil size={22} className="shrink-0" />
       </div>
 
       {loading ? (
@@ -108,6 +164,7 @@ export default function EditTask() {
       ) : task ? (
         <TaskForm
           key={id}
+          mode="edit"
           initialValues={task}
           onSubmit={handleUpdate}
           submitting={submitting}

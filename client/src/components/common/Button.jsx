@@ -2,19 +2,19 @@ import { LoaderCircle } from "lucide-react";
 
 const variants = {
   primary:
-    "bg-[#f8f9fa] text-black shadow-[0_2px_3px_rgba(0,0,0,0.25)] hover:bg-[#eeeeee]",
+    "bg-[#f8f9fa] text-black shadow-[0_2px_3px_rgba(0,0,0,0.25)] hover:bg-[#eeeeee] dark:bg-elevated dark:text-heading dark:ring-1 dark:ring-line dark:hover:bg-hover",
 
   accent:
-    "bg-primary text-white hover:bg-primary-hover",
+    "bg-primary text-white hover:bg-primary-hover dark:text-[#111318]",
 
   secondary:
-    "border border-line bg-white text-heading hover:bg-slate-50",
+    "border border-line bg-elevated text-heading hover:bg-hover",
 
   danger:
-    "bg-danger text-white hover:bg-red-700",
+    "bg-[#dc2626] text-white hover:bg-red-700",
 
   ghost:
-    "bg-transparent text-muted hover:bg-slate-100",
+    "bg-transparent text-muted hover:bg-hover",
 };
 
 export default function Button({

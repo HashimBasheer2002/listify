@@ -1,0 +1,43 @@
+import api from "./api";
+
+export const notificationService = {
+  async getNotifications({
+    page = 1,
+    limit = 20,
+    unreadOnly = false,
+  } = {}) {
+    const response = await api.get("/notifications", {
+      params: {
+        page,
+        limit,
+        unreadOnly,
+      },
+    });
+
+    return response.data;
+  },
+
+  async getUnreadCount() {
+    const response = await api.get(
+      "/notifications/unread-count"
+    );
+
+    return response.data;
+  },
+
+  async markAsRead(id) {
+    const response = await api.patch(
+      `/notifications/${id}/read`
+    );
+
+    return response.data;
+  },
+
+  async markAllAsRead() {
+    const response = await api.patch(
+      "/notifications/read-all"
+    );
+
+    return response.data;
+  },
+};

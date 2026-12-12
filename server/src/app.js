@@ -4,8 +4,10 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 
 import corsOptions from "./config/cors.js";
+
 import authRoutes from "./routes/auth.routes.js";
 import taskRoutes from "./routes/task.routes.js";
+import notificationRoutes from "./routes/notification.routes.js";
 
 import { csrfProtection } from "./middleware/csrf.middleware.js";
 
@@ -31,6 +33,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

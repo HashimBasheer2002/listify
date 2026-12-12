@@ -32,7 +32,7 @@ export default function Logo({ className = "" }) {
         />
       </svg>
 
-      <span className="text-[26px] font-bold tracking-[-1px] text-black">
+      <span className="text-[26px] font-bold tracking-[-1px] text-black dark:text-heading">
         Listify
       </span>
     </div>

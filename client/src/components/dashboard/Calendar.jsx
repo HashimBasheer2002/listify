@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -16,8 +15,8 @@ export default function Calendar() {
   const [today] = useState(() => new Date());
 
   const [currentMonth, setCurrentMonth] = useState(
-  () => new Date(today.getFullYear(), today.getMonth(), 1)
-);
+    () => new Date(today.getFullYear(), today.getMonth(), 1)
+  );
 
   const year = currentMonth.getFullYear();
   const month = currentMonth.getMonth();
@@ -56,18 +55,18 @@ export default function Calendar() {
   };
 
   return (
-    <section className="w-full select-none">
+    <section className="w-full select-none text-heading">
       <div className="mb-4 flex items-center justify-between">
         <button
           type="button"
           onClick={() => changeMonth(-1)}
           aria-label="Previous month"
-          className="rounded p-1 text-muted hover:bg-slate-100"
+          className="rounded p-1 text-muted hover:bg-hover"
         >
           <ChevronLeft size={14} />
         </button>
 
-        <span className="text-xs font-medium">
+        <span className="text-xs font-medium text-heading">
           {monthName}
         </span>
 
@@ -79,7 +78,7 @@ export default function Calendar() {
           type="button"
           onClick={() => changeMonth(1)}
           aria-label="Next month"
-          className="rounded p-1 text-muted hover:bg-slate-100"
+          className="rounded p-1 text-muted hover:bg-hover"
         >
           <ChevronRight size={14} />
         </button>
@@ -111,10 +110,10 @@ export default function Calendar() {
                 aria-current={isToday ? "date" : undefined}
                 className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] ${
                   isToday
-                    ? "bg-[#baf3c7] font-medium text-green-900"
+                    ? "bg-[#baf3c7] font-medium text-green-900 dark:bg-green-900/60 dark:text-green-300"
                     : isCurrentMonth
                       ? "text-heading"
-                      : "text-gray-300"
+                      : "text-gray-300 dark:text-slate-600"
                 }`}
               >
                 {date.getDate()}
